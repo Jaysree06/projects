@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>Coding Results</title>
+</head>
+
+<body style="font-family:Arial;text-align:center;padding:40px;">
+
+<h2>Your Coding Results</h2>
+
+<div id="results"></div>
+
+<script>
+
+let name=localStorage.getItem("currentUser");
+
+let data=JSON.parse(localStorage.getItem("codingSubmissions")) || [];
+
+let div=document.getElementById("results");
+
+data.forEach(s=>{
+
+if(s.student===name){
+
+let p=document.createElement("p");
+
+p.innerText=s.question+" - Marks: "+s.marks;
+
+div.appendChild(p);
+
+}
+
+});
+
+</script>
+
+</body>
+</html>

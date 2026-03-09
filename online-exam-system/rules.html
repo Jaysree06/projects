@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>Exam Rules</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f3e8ff;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.box{
+background:white;
+padding:40px;
+border-radius:10px;
+width:400px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+h2{
+color:#6a11cb;
+text-align:center;
+}
+
+ul{
+margin-top:20px;
+}
+
+button{
+margin-top:20px;
+background:#ff4fa3;
+color:white;
+border:none;
+padding:10px 20px;
+font-size:16px;
+border-radius:5px;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Exam Rules</h2>
+
+<ul>
+<li>Exam Duration: 60 seconds</li>
+<li>No negative marking</li>
+<li>Do not refresh the page during the exam</li>
+<li>Click submit before time ends</li>
+</ul>
+
+<center>
+<button onclick="startExam()">Start Exam</button>
+</center>
+
+</div>
+
+<script>
+
+function startExam(){
+
+window.location="exam.html";
+
+}
+
+</script>
+
+</body>
+</html>

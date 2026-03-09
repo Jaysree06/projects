@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>Exam Dashboard</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:linear-gradient(135deg,#6a11cb,#2575fc);
+color:white;
+text-align:center;
+}
+
+.header{
+padding:20px;
+font-size:22px;
+}
+
+.logout{
+position:absolute;
+right:20px;
+top:20px;
+background:red;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:5px;
+cursor:pointer;
+}
+
+.title{
+margin-top:40px;
+font-size:32px;
+}
+
+.container{
+margin-top:40px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:30px;
+padding:40px;
+max-width:900px;
+margin-left:auto;
+margin-right:auto;
+}
+
+.card{
+background:white;
+color:#6a11cb;
+padding:30px;
+border-radius:12px;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+box-shadow:0 6px 15px rgba(0,0,0,0.2);
+}
+
+.card:hover{
+transform:translateY(-8px);
+background:#f4f0ff;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<button class="logout" onclick="logout()">Logout</button>
+
+<div class="header" id="welcome"></div>
+
+<h1 class="title">Select Exam Category</h1>
+
+<div class="container" id="categories"></div>
+<div class="card" onclick="window.location='coding_exam.html'">
+Coding Test
+</div>
+<div class="card" onclick="window.location='coding_results.html'">
+Coding Results
+</div>
+
+
+<script>
+
+let name = localStorage.getItem("currentUser");
+
+document.getElementById("welcome").innerText="Welcome, "+name+"!";
+
+
+let categories = JSON.parse(localStorage.getItem("categories"));
+
+if(!categories){
+
+categories=["java","sql","python","aptitude"];
+
+localStorage.setItem("categories",JSON.stringify(categories));
+
+}
+
+let container=document.getElementById("categories");
+
+categories.forEach(cat=>{
+
+let div=document.createElement("div");
+
+div.className="card";
+
+div.innerText=cat.toUpperCase()+" Exam";
+
+div.onclick=function(){
+
+localStorage.setItem("subject",cat);
+
+window.location="rules.html";
+
+};
+
+container.appendChild(div);
+
+});
+
+function logout(){
+
+window.location="login.html";
+
+}
+
+</script>
+
+</body>
+</html>

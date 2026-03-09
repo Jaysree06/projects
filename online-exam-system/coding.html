@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>Coding Test</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f5f6fa;
+text-align:center;
+padding:40px;
+}
+
+textarea{
+width:70%;
+height:220px;
+font-family:monospace;
+padding:10px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+button{
+margin-top:20px;
+background:#4b7bec;
+color:white;
+border:none;
+padding:10px 20px;
+border-radius:6px;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>Coding Question</h2>
+
+<p><b>Write a program to print numbers from 1 to 10.</b></p>
+
+<textarea id="code" placeholder="Write your code here..."></textarea>
+
+<br>
+
+<button onclick="submitCode()">Submit Code</button>
+
+<script>
+
+function submitCode(){
+
+let code=document.getElementById("code").value;
+
+let name=localStorage.getItem("currentUser");
+
+let submissions=JSON.parse(localStorage.getItem("codingSubmissions")) || [];
+
+submissions.push({
+student:name,
+question:"Print numbers from 1 to 10",
+code:code,
+marks:"Pending"
+});
+
+localStorage.setItem("codingSubmissions",JSON.stringify(submissions));
+
+alert("Code submitted successfully");
+
+window.location="dashboard.html";
+
+}
+
+</script>
+
+</body>
+</html>

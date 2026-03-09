@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>View Results</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f3e8ff;
+text-align:center;
+padding-top:80px;
+}
+
+table{
+margin:auto;
+border-collapse:collapse;
+width:70%;
+background:white;
+}
+
+th,td{
+border:1px solid #ccc;
+padding:10px;
+}
+
+th{
+background:#6a11cb;
+color:white;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Student Results</h1>
+
+<table id="resultsTable">
+
+<tr>
+<th>Student Name</th>
+<th>Subject</th>
+<th>Score</th>
+</tr>
+
+</table>
+
+<script>
+
+let results = JSON.parse(localStorage.getItem("results")) || [];
+
+let table = document.getElementById("resultsTable");
+
+results.forEach(r => {
+
+let row = table.insertRow();
+
+row.insertCell(0).innerText = r.name;
+row.insertCell(1).innerText = r.subject;
+row.insertCell(2).innerText = r.score + " / 10";
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>Coding Submissions</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f6fb;
+padding:30px;
+}
+
+table{
+border-collapse:collapse;
+width:90%;
+margin:auto;
+}
+
+th,td{
+border:1px solid #ccc;
+padding:10px;
+text-align:center;
+}
+
+.code-box{
+background:#1e1e1e;
+color:#00ff9c;
+padding:15px;
+font-family:monospace;
+border-radius:6px;
+margin:10px 0;
+white-space:pre-wrap;
+}
+
+button{
+background:green;
+color:white;
+border:none;
+padding:6px 12px;
+cursor:pointer;
+border-radius:4px;
+}
+
+input{
+padding:6px;
+width:80px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2 style="text-align:center;">Coding Submissions</h2>
+
+<table id="table">
+
+<tr>
+<th>Student</th>
+<th>Question</th>
+<th>Language</th>
+<th>Marks</th>
+<th>Update</th>
+</tr>
+
+</table>
+
+<script>
+
+let data=JSON.parse(localStorage.getItem("codingSubmissions")) || [];
+
+let table=document.getElementById("table");
+
+data.forEach((s,index)=>{
+
+/* Main row */
+
+let row=table.insertRow();
+
+row.insertCell(0).innerText=s.student;
+row.insertCell(1).innerText=s.question;
+row.insertCell(2).innerText=s.language;
+
+let markCell=row.insertCell(3);
+
+let input=document.createElement("input");
+input.value=s.marks;
+
+markCell.appendChild(input);
+
+let btn=document.createElement("button");
+btn.innerText="Save";
+
+btn.onclick=function(){
+
+data[index].marks=input.value;
+
+localStorage.setItem("codingSubmissions",JSON.stringify(data));
+
+alert("Marks Updated");
+
+};
+
+row.insertCell(4).appendChild(btn);
+
+/* Code row below */
+
+let codeRow=table.insertRow();
+
+let codeCell=codeRow.insertCell(0);
+
+codeCell.colSpan=5;
+
+let codeDiv=document.createElement("div");
+
+codeDiv.className="code-box";
+
+codeDiv.innerText="Submitted Code:\n\n"+s.code;
+
+codeCell.appendChild(codeDiv);
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>Result</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f3e8ff;
+text-align:center;
+margin-top:100px;
+}
+
+.box{
+background:white;
+padding:40px;
+display:inline-block;
+border-radius:10px;
+border-top:6px solid #6a11cb;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h1 style="color:#6a11cb;">Exam Result</h1>
+
+<h2 id="score"></h2>
+
+<h3 id="percentage"></h3>
+
+<h2 id="status"></h2>
+
+</div>
+
+<script>
+
+let score = localStorage.getItem("score");
+
+let total = 10;
+
+let percent = (score/total)*100;
+
+document.getElementById("score").innerText =
+"Score: "+score+" / "+total;
+
+document.getElementById("percentage").innerText =
+"Percentage: "+percent+"%";
+
+if(percent>=50){
+document.getElementById("status").innerText="PASS";
+document.getElementById("status").style.color="green";
+}else{
+document.getElementById("status").innerText="FAIL";
+document.getElementById("status").style.color="red";
+}
+
+</script>
+
+</body>
+</html>

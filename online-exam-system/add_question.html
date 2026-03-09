@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>Add Question</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f3e8ff;
+text-align:center;
+padding:40px;
+}
+
+.box{
+background:white;
+padding:30px;
+border-radius:10px;
+width:450px;
+margin:auto;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+input,select{
+width:90%;
+padding:10px;
+margin:8px;
+}
+
+button{
+background:#6a11cb;
+color:white;
+border:none;
+padding:10px 20px;
+font-size:16px;
+cursor:pointer;
+border-radius:5px;
+}
+
+button:hover{
+background:#ff4fa3;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Add Question</h2>
+
+<select id="category"></select>
+
+<input type="text" id="question" placeholder="Enter Question">
+
+<input type="text" id="opt1" placeholder="Option 1">
+<input type="text" id="opt2" placeholder="Option 2">
+<input type="text" id="opt3" placeholder="Option 3">
+<input type="text" id="opt4" placeholder="Option 4">
+
+<input type="number" id="answer" placeholder="Correct Option (0-3)">
+
+<br>
+
+<button onclick="addQuestion()">Add Question</button>
+
+</div>
+
+<script>
+
+/* Load categories */
+
+let defaultCategories=["java","sql","python","aptitude"];
+
+let adminCategories = JSON.parse(localStorage.getItem("categories")) || [];
+
+let allCategories=[...defaultCategories,...adminCategories];
+
+let select=document.getElementById("category");
+
+allCategories.forEach(cat=>{
+
+let option=document.createElement("option");
+
+option.value=cat;
+
+option.text=cat.toUpperCase();
+
+select.appendChild(option);
+
+});
+
+
+function addQuestion(){
+
+let category=document.getElementById("category").value;
+
+let q=document.getElementById("question").value;
+
+let o1=document.getElementById("opt1").value;
+let o2=document.getElementById("opt2").value;
+let o3=document.getElementById("opt3").value;
+let o4=document.getElementById("opt4").value;
+
+let ans=parseInt(document.getElementById("answer").value);
+
+if(q=="" || o1=="" || o2=="" || o3=="" || o4==""){
+
+alert("Please fill all fields");
+
+return;
+
+}
+
+let questions=JSON.parse(localStorage.getItem("adminQuestions")) || {};
+
+if(!questions[category]){
+questions[category]=[];
+}
+
+questions[category].push({
+q:q,
+options:[o1,o2,o3,o4],
+answer:ans
+});
+
+localStorage.setItem("adminQuestions",JSON.stringify(questions));
+
+alert("Question Added Successfully");
+
+
+/* Clear fields */
+
+document.getElementById("question").value="";
+document.getElementById("opt1").value="";
+document.getElementById("opt2").value="";
+document.getElementById("opt3").value="";
+document.getElementById("opt4").value="";
+document.getElementById("answer").value="";
+
+}
+
+</script>
+
+</body>
+</html>

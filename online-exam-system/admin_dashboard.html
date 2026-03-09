@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>Admin Dashboard</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#dcd3e8;
+text-align:center;
+margin:0;
+padding:40px;
+}
+
+/* Logout button */
+
+.logout{
+position:absolute;
+top:20px;
+right:20px;
+background:red;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:5px;
+cursor:pointer;
+}
+
+/* Title */
+
+h1{
+margin-top:20px;
+}
+
+/* Cards */
+
+.container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:25px;
+max-width:900px;
+margin:auto;
+margin-top:50px;
+}
+
+.card{
+background:linear-gradient(45deg,#6a11cb,#2575fc);
+color:white;
+padding:25px;
+border-radius:10px;
+cursor:pointer;
+font-size:18px;
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-6px);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<button class="logout" onclick="logout()">Logout</button>
+
+<h1>Admin Panel</h1>
+
+<div class="container">
+
+<div class="card" onclick="window.location='add_category.html'">
+Add Category
+</div>
+
+<div class="card" onclick="window.location='delete_category.html'">
+Delete Category
+</div>
+
+<div class="card" onclick="window.location='add_question.html'">
+Add Questions
+</div>
+
+<div class="card" onclick="window.location='delete_question.html'">
+Delete Questions
+</div>
+
+<div class="card" onclick="window.location='view_results.html'">
+View Results
+</div>
+
+<div class="card" onclick="window.location='coding_submissions.html'">
+Coding Submissions
+</div>
+
+<div class="card" onclick="window.location='add_coding_question.html'">
+Add Coding Question
+</div>
+
+</div>
+
+<script>
+
+function logout(){
+
+window.location="login.html";
+
+}
+
+</script>
+
+</body>
+</html>

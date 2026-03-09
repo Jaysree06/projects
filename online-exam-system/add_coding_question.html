@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>Add Coding Question</title>
+
+<style>
+body{
+font-family:Arial;
+background:#f4f6fb;
+text-align:center;
+padding:40px;
+}
+
+.box{
+background:white;
+padding:25px;
+border-radius:8px;
+width:500px;
+margin:auto;
+box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+input,textarea{
+width:90%;
+padding:10px;
+margin:8px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+textarea{
+height:120px;
+}
+
+button{
+background:#4b7bec;
+color:white;
+border:none;
+padding:10px 20px;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+background:#3867d6;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Add Coding Question</h2>
+
+<input type="text" id="title" placeholder="Question Title">
+
+<textarea id="description" placeholder="Problem Description"></textarea>
+
+<input type="text" id="example" placeholder="Example Output">
+
+<br>
+
+<button onclick="addCodingQuestion()">Add Question</button>
+
+</div>
+
+<script>
+
+function addCodingQuestion(){
+
+let title=document.getElementById("title").value;
+let desc=document.getElementById("description").value;
+let example=document.getElementById("example").value;
+
+let questions=JSON.parse(localStorage.getItem("codingQuestions")) || [];
+
+questions.push({
+title:title,
+description:desc,
+example:example
+});
+
+localStorage.setItem("codingQuestions",JSON.stringify(questions));
+
+alert("Coding Question Added");
+
+document.getElementById("title").value="";
+document.getElementById("description").value="";
+document.getElementById("example").value="";
+}
+
+</script>
+
+</body>
+</html>

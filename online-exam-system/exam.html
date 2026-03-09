@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>Online Exam</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f9f6ff;
+margin:40px;
+}
+
+h2{
+color:#6a11cb;
+}
+
+#timerBox{
+font-size:20px;
+color:red;
+margin-bottom:20px;
+}
+
+.question{
+background:white;
+padding:15px;
+margin-bottom:20px;
+border-radius:8px;
+border-left:6px solid #6a11cb;
+}
+
+.nav{
+margin-bottom:20px;
+}
+
+.nav button{
+margin:5px;
+width:40px;
+height:40px;
+background:red;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+.nav button.answered{
+background:green;
+}
+
+.submit{
+background:#ff4fa3;
+color:white;
+border:none;
+padding:10px 20px;
+font-size:16px;
+border-radius:5px;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2 id="title"></h2>
+
+<div id="timerBox">
+Time Left: <span id="timer">60</span> seconds
+</div>
+
+<h3>Question Navigation</h3>
+
+<div class="nav" id="navButtons"></div>
+
+<div id="questions"></div>
+
+<br>
+<button class="submit" onclick="submitExam()">Submit Exam</button>
+
+<script>
+
+let subject = localStorage.getItem("subject");
+
+document.getElementById("title").innerText =
+subject.toUpperCase() + " Exam";
+
+
+let questionsData = JSON.parse(localStorage.getItem("adminQuestions")) || {};
+
+
+if(!questionsData[subject] || questionsData[subject].length === 0){
+
+alert("No questions available. Please contact admin.");
+
+window.location="dashboard.html";
+
+}
+
+
+let questions = questionsData[subject];
+
+
+let container = document.getElementById("questions");
+let nav = document.getElementById("navButtons");
+
+
+questions.forEach((q,i)=>{
+
+let div=document.createElement("div");
+
+div.className="question";
+
+div.id="q"+i;
+
+
+let html="<p>"+(i+1)+". "+q.q+"</p>";
+
+
+q.options.forEach((opt,index)=>{
+
+html+=`<input type="radio" name="q${i}" value="${index}" onclick="markAnswered(${i})"> ${opt}<br>`;
+
+});
+
+
+div.innerHTML=html;
+
+container.appendChild(div);
+
+
+let btn=document.createElement("button");
+
+btn.innerText=i+1;
+
+btn.onclick=function(){
+
+document.getElementById("q"+i).scrollIntoView();
+
+};
+
+nav.appendChild(btn);
+
+});
+
+
+function markAnswered(i){
+
+let buttons=document.querySelectorAll(".nav button");
+
+buttons[i].classList.add("answered");
+
+}
+
+
+let time = 60;
+
+let timer = setInterval(function(){
+
+time--;
+
+document.getElementById("timer").innerText = time;
+
+if(time<=0){
+
+clearInterval(timer);
+
+alert("Time Over! Exam Submitted");
+
+submitExam();
+
+}
+
+},1000);
+
+
+function submitExam(){
+
+let score=0;
+
+questions.forEach((q,i)=>{
+
+let ans=document.querySelector(`input[name="q${i}"]:checked`);
+
+if(ans && ans.value==q.answer){
+
+score++;
+
+}
+
+});
+
+
+localStorage.setItem("score",score);
+
+window.location="result.html";
+
+}
+
+</script>
+
+</body>
+</html>

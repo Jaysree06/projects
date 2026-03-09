@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>Delete Category</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f3e8ff;
+text-align:center;
+padding:50px;
+}
+
+.box{
+background:white;
+padding:30px;
+border-radius:10px;
+width:400px;
+margin:auto;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+button{
+background:red;
+color:white;
+border:none;
+padding:6px 12px;
+cursor:pointer;
+margin-left:10px;
+}
+
+p{
+font-size:18px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Delete Categories</h2>
+
+<div id="categoryList"></div>
+
+</div>
+
+<script>
+
+let categories = JSON.parse(localStorage.getItem("categories")) || [];
+
+let container = document.getElementById("categoryList");
+
+container.innerHTML="";
+
+categories.forEach((cat,index)=>{
+
+let p=document.createElement("p");
+
+p.innerText=cat.toUpperCase();
+
+let btn=document.createElement("button");
+
+btn.innerText="Delete";
+
+btn.onclick=function(){
+
+categories.splice(index,1);
+
+localStorage.setItem("categories",JSON.stringify(categories));
+
+alert("Category Deleted");
+
+location.reload();
+
+};
+
+p.appendChild(btn);
+
+container.appendChild(p);
+
+});
+
+</script>
+
+</body>
+</html>
